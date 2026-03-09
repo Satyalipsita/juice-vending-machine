@@ -1,102 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
 <meta charset="UTF-8">
-<title>Smart Juice Dispenser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<title>DRIEMS Juice Machine</title>
 
 <style>
+
 body{
-font-family: Arial;
+margin:0;
+font-family:Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
 text-align:center;
-background:#f2f2f2;
+width:350px;
 }
 
-.container{
-margin-top:100px;
-}
-
-button{
-padding:15px 40px;
-font-size:20px;
-background:#28a745;
-color:white;
-border:none;
-border-radius:10px;
-cursor:pointer;
-}
-
-button:hover{
-background:#218838;
+.logo{
+width:90px;
+margin-bottom:15px;
 }
 
 .title{
-font-size:40px;
+font-size:28px;
 font-weight:bold;
+color:#222;
 }
 
 .subtitle{
-font-size:20px;
-margin-bottom:40px;
+font-size:16px;
+color:#666;
+margin-bottom:25px;
 }
+
+.price{
+font-size:24px;
+margin:20px 0;
+color:#27ae60;
+font-weight:bold;
+}
+
+.paybtn{
+background:#3395ff;
+color:white;
+border:none;
+padding:15px 30px;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.paybtn:hover{
+background:#2878cc;
+}
+
+.footer{
+margin-top:20px;
+font-size:12px;
+color:#888;
+}
+
 </style>
 
 </head>
 
 <body>
 
-<div class="container">
+<div class="card">
 
-<div class="title">DRIEMS POLYTECHNIC</div>
-<div class="subtitle">Smart Juice Dispenser</div>
+<img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" class="logo">
 
-<h2>Juice Price ₹10</h2>
+<div class="title">
+DRIEMS POLYTECHNIC
+</div>
 
-<button onclick="payNow()">Pay & Get Juice</button>
+<div class="subtitle">
+Smart Juice Dispenser
+</div>
+
+<div class="price">
+Juice Price ₹10
+</div>
+
+<button class="paybtn">
+Pay with Razorpay
+</button>
+
+<div class="footer">
+Scan & Pay to Get Juice
+</div>
 
 </div>
 
-<script>
-
-function payNow(){
-
-var options = {
-
-"key": "YOUR_RAZORPAY_KEY",
-
-"amount": "1000",
-
-"currency": "INR",
-
-"name": "Smart Juice Machine",
-
-"description": "Juice Payment",
-
-"handler": function (response){
-
-alert("Payment Successful!");
-
-fetch("https://your-esp32-ip/dispense");
-
-},
-
-"prefill": {
-"name": "Customer"
-},
-
-"theme": {
-"color": "#28a745"
-}
-
-};
-
-var rzp = new Razorpay(options);
-rzp.open();
-
-}
-
-</script>
-
 </body>
+
 </html>
